@@ -88,7 +88,7 @@ class TouchDevice(
                 if ("ABS_MT_POSITION_Y" in line) c.y = r
             }
 
-            val best = all.filter { it.x != null && it.y != null }.maxByOrNull { it.score() }
+            val best = all.find { it.path == "/dev/input/event6" && it.x != null && it.y != null } ?: all.filter { it.x != null && it.y != null }.maxByOrNull { it.score() }
                 ?: throw IllegalStateException(
                     if (all.isEmpty()) "getevent found no input devices" else "No multi-touch screen found"
                 )
